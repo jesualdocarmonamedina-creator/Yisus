@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canciones para ti — Mixtape Floral</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond, Caveat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #f6f0e6;
+      --bg-note: #fbf3d9;
+      --sage: #c3ccb5;
+      --sage-dark: #2f4232;
+      --sage-mid: #7f8f72;
+      --rose-dust: #c77a78;
+      --rose-pill: #f6cad0;
+      --ink: #2c2822;
+      --ink-soft: #6e655a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Textura sutil de papel cálido */
+    .paper-texture {
+      background-color: #f6f0e6;
+      background-image:
+        radial-gradient(rgba(160, 140, 110, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(120, 100, 80, 0.05) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 250, 240, 0.65) 0%, rgba(239, 230, 214, 0.8) 100%);
+      background-size: 26px 26px, 42px 42px, 100% 100%;
+      background-position: 0 0, 13px 13px, 0 0;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-serif-body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Animación de giro de los carretes del cassette */
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .reel-spin {
+      animation: spinReel 3.2s linear infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    .reel-paused {
+      animation-play-state: paused;
+    }
+
+    /* Animación sutil de flotación para el sobre */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .envelope-float {
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    .envelope-wrapper:hover .envelope-card {
+      transform: translateY(-4px) scale(1.03);
+      filter: drop-shadow(0 22px 26px rgba(92, 71, 52, 0.22));
+    }
+
+    .envelope-card {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+      filter: drop-shadow(0 16px 22px rgba(92, 71, 52, 0.16));
+    }
+
+    /* Onda sonora de la nota de voz */
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .voice-bar {
+      width: 3px;
+      height: 16px;
+      border-radius: 999px;
+      background-color: #2f4232;
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .voice-playing .voice-bar {
+      animation: wavePulse 0.9s ease-in-out infinite;
+    }
+
+    .voice-bar:nth-child(2) { animation-delay: 0.12s; }
+    .voice-bar:nth-child(3) { animation-delay: 0.24s; }
+    .voice-bar:nth-child(4) { animation-delay: 0.36s; }
+    .voice-bar:nth-child(5) { animation-delay: 0.18s; }
+    .voice-bar:nth-child(6) { animation-delay: 0.08s; }
+    .voice-bar:nth-child(7) { animation-delay: 0.3s; }
+    .voice-bar:nth-child(8) { animation-delay: 0.15s; }
+
+    /* Transición suave de la nota adhesiva */
+    .sticky-note {
+      background: linear-gradient(165deg, #fcf4dc 0%, #f7ebd0 100%);
+      box-shadow:
+        0 18px 34px -18px rgba(84, 65, 38, 0.35),
+        0 4px 10px -4px rgba(84, 65, 38, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(214, 198, 162, 0.45);
+    }
+
+    /* Sombra realista del cassette */
+    .cassette-shadow {
+      filter: drop-shadow(0 24px 28px rgba(72, 62, 46, 0.18)) drop-shadow(0 6px 10px rgba(72, 62, 46, 0.12));
+    }
+
+    /* Animación de entrada de la página principal */
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-main {
+      animation: fadeUpIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(127, 143, 114, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="paper-texture antialiased selection:bg-[#f6cad0]/60 selection:text-[#2c2822]">
+
+  <!-- ==================== CANVAS DE EXPLOSIÓN FLORAL ==================== -->
+  <canvas id="bloomCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- ==================== PANTALLA 1: EL SOBRE ==================== -->
+  <section id="envelopeScreen" class="fixed inset-0 z-40 flex flex-col items-center justify-center paper-texture transition-opacity duration-1000 px-6">
+    <!-- Botón de abrir -->
+    <button
+      id="openEnvelopeBtn"
+      type="button"
+      aria-label="Abrir el sobre"
+      class="envelope-wrapper group flex flex-col items-center focus:outline-none cursor-pointer"
+    >
+      <div class="envelope-float">
+        <div class="envelope-card w-[240px] sm:w-[270px] h-auto">
+          <!-- Sobre Kraft Vintage en SVG con flores y sello de lacre lavanda -->
+          <svg viewBox="0 0 320 215" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="kraftBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e9dcc4"/>
+                <stop offset="55%" stop-color="#dcc9aa"/>
+                <stop offset="100%" stop-color="#cbb48e"/>
+              </linearGradient>
+              <linearGradient id="kraftFlap" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#efe5d1"/>
+                <stop offset="100%" stop-color="#d5bf9b"/>
+              </linearGradient>
+              <linearGradient id="kraftSide" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d6c09d"/>
+                <stop offset="100%" stop-color="#e5d6bc"/>
+              </linearGradient>
+              <radialGradient id="waxSeal" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#c9a9d6"/>
+                <stop offset="55%" stop-color="#9e78ad"/>
+                <stop offset="100%" stop-color="#7c598c"/>
+              </radialGradient>
+              <filter id="flapShadow" x="-10%" y="-10%" width="120%" height="130%">
+                <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5e4931" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+
+            <!-- Base del sobre -->
+            <rect x="10" y="10" width="300" height="195" rx="8" fill="url(#kraftBody)" stroke="#c5ad86" stroke-width="1"/>
+
+            <!-- Pliegues laterales e inferior -->
+            <polygon points="10,14 160,118 10,202" fill="url(#kraftSide)" opacity="0.65"/>
+            <polygon points="310,14 160,118 310,202" fill="#d8c3a0" opacity="0.55"/>
+            <polygon points="10,204 160,104 310,204" fill="#e2d1b5" stroke="#c8b08a" stroke-width="0.7"/>
+
+            <!-- Solapa superior (animable) -->
+            <g id="envelopeFlap" style="transform-origin: 160px 12px; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);">
+              <path d="M10,14 Q10,10 16,10 L304,10 Q310,10 310,14 L165,124 Q160,128 155,124 Z" fill="url(#kraftFlap)" stroke="#c6ae88" stroke-width="1" filter="url(#flapShadow)"/>
+
+              <!-- Ilustración floral sobre la solapa -->
+              <g transform="translate(160, 68)">
+                <!-- Tallos y hojitas -->
+                <path d="M0,34 C-4,15 -14,2 -22,-18" stroke="#6f8767" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <path d="M0,34 C2,10 6,-8 4,-26" stroke="#6f8767" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <path d="M0,34 C8,14 20,-2 28,-16" stroke="#6f8767" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+                <!-- Hojas verde salvia -->
+                <ellipse cx="-14" cy="12" rx="7" ry="3.2" transform="rotate(-38 -14 12)" fill="#8fa684"/>
+                <ellipse cx="-20" cy="-2" rx="6.5" ry="2.8" transform="rotate(-55 -20 -2)" fill="#9cb391"/>
+                <ellipse cx="14" cy="14" rx="7" ry="3.2" transform="rotate(34 14 14)" fill="#8fa684"/>
+                <ellipse cx="22" cy="0" rx="6.5" ry="2.8" transform="rotate(48 22 0)" fill="#7d9672"/>
+                <ellipse cx="-5" cy="-4" rx="6" ry="2.6" transform="rotate(-18 -5 -4)" fill="#a5ba9b"/>
+
+                <!-- Flor central rosa pastel -->
+                <g transform="translate(4, -22)">
+                  <circle cx="0" cy="-6" r="5" fill="#e9a9b0"/>
+                  <circle cx="6" cy="-1" r="5" fill="#f0bcc2"/>
+                  <circle cx="4" cy="5" r="5" fill="#e29ba3"/>
+                  <circle cx="-4" cy="5" r="5" fill="#e9a9b0"/>
+                  <circle cx="-6" cy="-1" r="5" fill="#f2c4c9"/>
+                  <circle cx="0" cy="0" r="3.4" fill="#d9b46c"/>
+                </g>
+
+                <!-- Flor izquierda lavanda -->
+                <g transform="translate(-22, -16)">
+                  <circle cx="0" cy="-4" r="3.6" fill="#c7b2d9"/>
+                  <circle cx="4" cy="0" r="3.6" fill="#d6c4e6"/>
+                  <circle cx="2" cy="4" r="3.6" fill="#b79ec9"/>
+                  <circle cx="-3" cy="3" r="3.6" fill="#c7b2d9"/>
+                  <circle cx="-4" cy="-1" r="3.6" fill="#d8c8e6"/>
+                  <circle cx="0" cy="0" r="2.2" fill="#e6cf8b"/>
+                </g>
+
+                <!-- Capullos durazno derecha -->
+                <circle cx="28" cy="-14" r="4.8" fill="#ebc0a4"/>
+                <circle cx="26" cy="-15" r="2.2" fill="#d99482"/>
+                <circle cx="17" cy="-22" r="3.6" fill="#f1c7cb"/>
+                <circle cx="-11" cy="-26" r="3.2" fill="#f3d8b8"/>
+              </g>
+            </g>
+
+            <!-- Sello de lacre lavanda/rosa -->
+            <g transform="translate(160, 122)" style="filter: drop-shadow(0 3px 4px rgba(72,45,84,0.35));">
+              <path d="M-15,-4 C-16,-13 -7,-16 0,-15 C8,-17 16,-12 15,-3 C18,5 12,15 3,15 C-5,17 -15,13 -16,4 Z" fill="url(#waxSeal)"/>
+              <circle cx="0" cy="0" r="10.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+              <!-- Pequeño corazón grabado en el lacre -->
+              <path d="M0,4.5 C-0.5,4 -5,0.6 -5,-2.2 C-5,-4 -3.6,-5.2 -2,-5.2 C-0.9,-5.2 -0.3,-4.5 0,-3.8 C0.3,-4.5 0.9,-5.2 2,-5.2 C3.6,-5.2 5,-4 5,-2.2 C5,0.6 0.5,4 0,4.5 Z" fill="rgba(255,255,255,0.55)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <span class="mt-8 font-serif-body italic text-xl sm:text-2xl tracking-wide text-[#c77a78] transition-all duration-300 group-hover:tracking-wider">
+        Toca para abrir
+      </span>
+    </button>
+  </section>
+
+  <!-- ==================== PANTALLA 2: PÁGINA PRINCIPAL ==================== -->
+  <main id="mainContent" class="hidden min-h-screen w-full flex-col items-center justify-center px-5 sm:px-8 pt-14 pb-24 relative z-10">
+
+    <!-- Botón discreto Personalizar (esquina superior derecha) -->
+    <button
+      id="openCustomizeBtn"
+      type="button"
+      class="fixed top-4 right-4 sm:top-6 sm:right-6 z-30 flex items-center gap-2 rounded-full bg-[#fbf7f0]/90 backdrop-blur border border-[#d6c8b2] px-3.5 py-2 text-xs font-medium tracking-wide text-[#5a5043] shadow-sm hover:bg-white hover:shadow transition-all cursor-pointer"
+    >
+      <svg class="w-3.5 h-3.5 text-[#7f8f72]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+      </svg>
+      <span>Personalizar</span>
+    </button>
+
+    <div class="w-full max-w-[780px] mx-auto">
+      <!-- Encabezado Editorial -->
+      <header class="mb-6 sm:mb-8">
+        <p id="dedicationHeader" class="text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-[#8d8273] mb-2">
+          PARA <span id="recipientDisplay">TI</span> · DE <span id="senderDisplay">MÍ</span>
+        </p>
+        <h1 class="font-serif-display text-4xl sm:text-5xl md:text-[54px] font-normal tracking-tight text-[#25211c] leading-none">
+          Canciones para ti
+        </h1>
+      </header>
+
+      <!-- Protagonista: Cassette Retro Verde Salvia -->
+      <div class="w-full mb-8 sm:mb-10 flex justify-center">
+        <div class="w-full max-w-[560px] cassette-shadow transition-transform duration-500 hover:scale-[1.01]">
+          <svg viewBox="0 0 580 365" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cassetteBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#cdd6be"/>
+                <stop offset="50%" stop-color="#c3ccb5"/>
+                <stop offset="100%" stop-color="#aeb89f"/>
+              </linearGradient>
+              <linearGradient id="cassetteLabel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbf7ee"/>
+                <stop offset="100%" stop-color="#efe6d4"/>
+              </linearGradient>
+              <linearGradient id="windowGlass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3a332d"/>
+                <stop offset="50%" stop-color="#221e1a"/>
+                <stop offset="100%" stop-color="#171412"/>
+              </linearGradient>
+              <linearGradient id="screwGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#eef1e8"/>
+                <stop offset="100%" stop-color="#8b9480"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Cuerpo principal del cassette -->
+            <rect x="14" y="14" width="552" height="337" rx="22" fill="url(#cassetteBody)" stroke="#9da88e" stroke-width="2"/>
+            <!-- Brillo superior -->
+            <rect x="22" y="20" width="536" height="8" rx="4" fill="rgba(255,255,255,0.32)"/>
+
+            <!-- Trapecio inferior -->
+            <path d="M128,351 L154,284 Q160,272 174,272 L406,272 Q420,272 426,284 L452,351 Z" fill="#b4bea4" stroke="#96a187" stroke-width="1.5"/>
+            <!-- Orificios de lectura del cassette -->
+            <circle cx="196" cy="316" r="11" fill="#2b2622"/>
+            <circle cx="384" cy="316" r="11" fill="#2b2622"/>
+            <rect x="246" y="310" width="22" height="14" rx="3" fill="#2b2622"/>
+            <rect x="312" y="310" width="22" height="14" rx="3" fill="#2b2622"/>
+            <circle cx="290" cy="317" r="7" fill="#9da88e"/>
+
+            <!-- Tornillos de las esquinas -->
+            <g>
+              <circle cx="44" cy="44" r="9" fill="url(#screwGrad)" stroke="#7c8572" stroke-width="1"/>
+              <line x1="39" y1="44" x2="49" y2="44" stroke="#5f6757" stroke-width="1.5"/>
+              <line x1="44" y1="39" x2="44" y2="49" stroke="#5f6757" stroke-width="1.5"/>
+
+              <circle cx="536" cy="44" r="9" fill="url(#screwGrad)" stroke="#7c8572" stroke-width="1"/>
+              <line x1="531" y1="44" x2="541" y2="44" stroke="#5f6757" stroke-width="1.5"/>
+              <line x1="536" y1="39" x2="536" y2="49" stroke="#5f6757" stroke-width="1.5"/>
+
+              <circle cx="44" cy="321" r="9" fill="url(#screwGrad)" stroke="#7c8572" stroke-width="1"/>
+              <line x1="39" y1="321" x2="49" y2="321" stroke="#5f6757" stroke-width="1.5"/>
+
+              <circle cx="536" cy="321" r="9" fill="url(#screwGrad)" stroke="#7c8572" stroke-width="1"/>
+              <line x1="531" y1="321" x2="541" y2="321" stroke="#5f6757" stroke-width="1.5"/>
+            </g>
+
+            <!-- Etiqueta central crema -->
+            <rect x="64" y="48" width="452" height="202" rx="14" fill="url(#cassetteLabel)" stroke="#d4c7ad" stroke-width="1.5"/>
+            <!-- Líneas vintage de la etiqueta -->
+            <line x1="88" y1="96" x2="492" y2="96" stroke="#dfd3bc" stroke-width="1.2"/>
+            <text x="290" y="84" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="22" fill="#4f483e">
+              Canciones para ti
+            </text>
+            <text x="90" y="82" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#8b8373">
+              LADO A
+            </text>
+            <text x="490" y="82" text-anchor="end" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#8b8373">
+              60 MIN
+            </text>
+
+            <!-- Ventana central oscura donde giran los carretes -->
+            <rect x="132" y="122" width="316" height="92" rx="46" fill="url(#windowGlass)" stroke="#c7bba2" stroke-width="3"/>
+            <!-- Cinta magnética visible dentro -->
+            <rect x="195" y="138" width="190" height="60" rx="8" fill="#18120e" opacity="0.85"/>
+
+            <!-- Carrete Izquierdo -->
+            <g id="reelLeft" class="reel-spin reel-paused">
+              <circle cx="196" cy="168" r="32" fill="#f3ede0" stroke="#d5cab5" stroke-width="2"/>
+              <circle cx="196" cy="168" r="22" fill="#2c2621"/>
+              <!-- Dientes del carrete -->
+              <rect x="193" y="138" width="6" height="10" rx="2" fill="#f3ede0"/>
+              <rect x="193" y="188" width="6" height="10" rx="2" fill="#f3ede0"/>
+              <rect x="166" y="165" width="10" height="6" rx="2" fill="#f3ede0"/>
+              <rect x="216" y="165" width="10" height="6" rx="2" fill="#f3ede0"/>
+              <rect x="175" y="147" width="6" height="9" rx="2" transform="rotate(-45 178 151)" fill="#f3ede0"/>
+              <rect x="211" y="181" width="6" height="9" rx="2" transform="rotate(-45 214 185)" fill="#f3ede0"/>
+              <rect x="211" y="147" width="6" height="9" rx="2" transform="rotate(45 214 151)" fill="#f3ede0"/>
+              <rect x="175" y="181" width="6" height="9" rx="2" transform="rotate(45 178 185)" fill="#f3ede0"/>
+              <circle cx="196" cy="168" r="10" fill="#7f8f72"/>
+            </g>
+
+            <!-- Carrete Derecho -->
+            <g id="reelRight" class="reel-spin reel-paused">
+              <circle cx="384" cy="168" r="32" fill="#f3ede0" stroke="#d5cab5" stroke-width="2"/>
+              <circle cx="384" cy="168" r="22" fill="#2c2621"/>
+              <rect x="381" y="138" width="6" height="10" rx="2" fill="#f3ede0"/>
+              <rect x="381" y="188" width="6" height="10" rx="2" fill="#f3ede0"/>
+              <rect x="354" y="165" width="10" height="6" rx="2" fill="#f3ede0"/>
+              <rect x="404" y="165" width="10" height="6" rx="2" fill="#f3ede0"/>
+              <rect x="363" y="147" width="6" height="9" rx="2" transform="rotate(-45 366 151)" fill="#f3ede0"/>
+              <rect x="399" y="181" width="6" height="9" rx="2" transform="rotate(-45 402 185)" fill="#f3ede0"/>
+              <rect x="399" y="147" width="6" height="9" rx="2" transform="rotate(45 402 151)" fill="#f3ede0"/>
+              <rect x="363" y="181" width="6" height="9" rx="2" transform="rotate(45 366 185)" fill="#f3ede0"/>
+              <circle cx="384" cy="168" r="10" fill="#7f8f72"/>
+            </g>
+
+            <!-- Decoraciones florales y dijes en la etiqueta -->
+            <!-- Ramita izquierda -->
+            <g transform="translate(88, 168)">
+              <path d="M0,48 C-2,18 6,-12 18,-42" stroke="#6f8767" stroke-width="1.8" fill="none"/>
+              <ellipse cx="-6" cy="22" rx="8" ry="3.5" transform="rotate(-35 -6 22)" fill="#8fa684"/>
+              <ellipse cx="9" cy="6" rx="8" ry="3.5" transform="rotate(28 9 6)" fill="#9cb391"/>
+              <ellipse cx="-2" cy="-14" rx="7" ry="3.2" transform="rotate(-40 -2 -14)" fill="#849d79"/>
+              <g transform="translate(18, -42)">
+                <circle cx="0" cy="-6" r="5.5" fill="#eab0b6"/>
+                <circle cx="6" cy="-1" r="5.5" fill="#f4c7cb"/>
+                <circle cx="4" cy="5" r="5.5" fill="#e59ca4"/>
+                <circle cx="-4" cy="5" r="5.5" fill="#eab0b6"/>
+                <circle cx="-6" cy="-1" r="5.5" fill="#f5cfd3"/>
+                <circle cx="0" cy="0" r="3.5" fill="#d9b46c"/>
+              </g>
+            </g>
+
+            <!-- Ramita derecha -->
+            <g transform="translate(490, 168) scale(-1, 1)">
+              <path d="M0,48 C-2,18 6,-12 18,-42" stroke="#6f8767" stroke-width="1.8" fill="none"/>
+              <ellipse cx="-6" cy="22" rx="8" ry="3.5" transform="rotate(-35 -6 22)" fill="#8fa684"/>
+              <ellipse cx="9" cy="6" rx="8" ry="3.5" transform="rotate(28 9 6)" fill="#9cb391"/>
+              <ellipse cx="-2" cy="-14" rx="7" ry="3.2" transform="rotate(-40 -2 -14)" fill="#849d79"/>
+              <g transform="translate(18, -42)">
+                <circle cx="0" cy="-6" r="5.5" fill="#e9bfa3"/>
+                <circle cx="6" cy="-1" r="5.5" fill="#f3d2bc"/>
+                <circle cx="4" cy="5" r="5.5" fill="#e0ab89"/>
+                <circle cx="-4" cy="5" r="5.5" fill="#e9bfa3"/>
+                <circle cx="-6" cy="-1" r="5.5" fill="#f6dcc9"/>
+                <circle cx="0" cy="0" r="3.5" fill="#c99563"/>
+              </g>
+            </g>
+
+            <!-- Pequeño dije de moñito rosa en la parte inferior derecha de la etiqueta -->
+            <g transform="translate(450, 232) rotate(-10)">
+              <path d="M0,0 C-10,-12 -20,-4 -16,4 C-12,10 -4,4 0,0 Z" fill="#e59ca4"/>
+              <path d="M0,0 C10,-12 20,-4 16,4 C12,10 4,4 0,0 Z" fill="#e59ca4"/>
+              <circle cx="0" cy="0" r="3.5" fill="#c77a78"/>
+            </g>
+
+            <!-- Pequeño botón/dije floral en la parte inferior izquierda -->
+            <g transform="translate(132, 230)">
+              <circle cx="0" cy="0" r="7" fill="#d9c6e8" stroke="#b398c9" stroke-width="1"/>
+              <circle cx="0" cy="0" r="2.6" fill="#f7f0e2"/>
+            </g>
+
+            <!-- Barra de estado dentro del cassette -->
+            <text id="cassetteStatusText" x="290" y="236" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="15" fill="#7c7365">
+              Únicos — Siddhartha
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Dos Columnas Inferiores: Playlist + Nota del Disco -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+
+        <!-- Columna Izquierda: Lista de canciones -->
+        <div class="md:col-span-7 space-y-1">
+          <div id="trackList" class="divide-y divide-[#dfd5c3]">
+            <!-- La tarjeta principal con reproductor real se genera con JavaScript -->
+          </div>
+
+          <div class="pt-4 flex items-center justify-between text-xs text-[#7f7566]">
+            <div class="flex items-center gap-2">
+              <span id="statusDot" class="inline-block w-2 h-2 rounded-full bg-[#b7ae9c]"></span>
+              <span id="nowPlayingLabel" class="font-serif-body italic text-base text-[#5e5548]">En pausa · Únicos — Siddhartha</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=wK_USczZeys" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium uppercase tracking-wider text-[#2f4232] hover:underline">
+              Ver en YouTube ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Nota del Disco -->
+        <aside class="md:col-span-5 sticky-note rounded-sm p-6 sm:p-7 relative">
+          <!-- Cinta adhesiva decorativa superior -->
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-5 bg-[#e9e0c7]/75 border border-[#d6c9a8]/50 rotate-[-2deg] shadow-sm"></div>
+
+          <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8d826e] mb-4">
+            NOTA DEL DISCO
+          </p>
+
+          <p id="noteBodyDisplay" class="font-serif-body italic text-[19px] leading-[1.55] text-[#2f2b25] whitespace-pre-line mb-5">
+Hola,
+
+Te hice un mixtape — de los de cassette, no de CD. El lado A somos nosotros riendo. El lado B soy yo extrañándote.
+
+Dale play.
+          </p>
+
+          <p id="noteSignatureDisplay" class="font-serif-body italic text-[19px] text-[#2f2b25] mb-6">
+            Con cariño.
+          </p>
+
+          <button
+            id="finishMixtapeBtn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center rounded-sm bg-[#2f4232] hover:bg-[#233226] text-[#f8f3e9] text-[11px] font-semibold uppercase tracking-[0.18em] px-5 py-3 transition-colors shadow-sm cursor-pointer"
+          >
+            TERMINAR MIXTAPE
+          </button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== BOTÓN FLOTANTE "Hay más aquí" ==================== -->
+  <button
+    id="toggleDrawerBtn"
+    type="button"
+    class="hidden fixed bottom-5 left-5 z-40 items-center gap-2.5 rounded-full bg-[#f6cad0] hover:bg-[#f2b8c0] text-[#4e2d35] pl-2.5 pr-4 py-2 shadow-lg border border-[#eab4bc] transition-all hover:scale-[1.03] cursor-pointer"
+  >
+    <span class="flex items-center justify-center w-7 h-7 rounded-full bg-[#e67a8a] text-white shadow-inner">
+      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </span>
+    <span class="text-xs font-semibold tracking-wide">Hay más aquí</span>
+  </button>
+
+  <!-- ==================== PANEL FLOTANTE OSCURO ==================== -->
+  <div
+    id="extraDrawer"
+    class="fixed bottom-20 left-4 sm:left-5 z-40 w-[calc(100vw-2rem)] max-w-[340px] max-h-[76vh] overflow-y-auto rounded-2xl bg-[#1e1e1e]/95 backdrop-blur-xl text-[#f5efe6] shadow-2xl border border-white/10 p-4 hidden transition-all duration-300"
+  >
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="font-serif-display text-lg text-[#fbf5ea] leading-tight">Una carta para ti</h3>
+        <p class="text-[11px] text-[#b9afa0]">Un pequeño soundtrack para guardar.</p>
+      </div>
+      <button id="closeDrawerBtn" type="button" class="p-1.5 rounded-full hover:bg-white/10 text-[#b9afa0] hover:text-white cursor-pointer" aria-label="Cerrar panel">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tarjeta superior: Nota de voz -->
+    <div class="rounded-xl bg-[#e7e99f] text-[#262a1d] p-3.5 mb-3 shadow-md">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <button
+            id="voiceNoteBtn"
+            type="button"
+            class="w-9 h-9 rounded-full bg-[#2f4232] text-[#f8f3e9] flex items-center justify-center shrink-0 hover:bg-[#223124] transition-colors cursor-pointer"
+            aria-label="Reproducir nota de voz"
+          >
+            <svg id="voicePlayIcon" class="w-4 h-4 ml-0.5 fill-current" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+          <div>
+            <p class="text-xs font-semibold leading-tight">Una nota para ti</p>
+            <p id="voiceNoteSub" class="text-[10px] text-[#4e563f]">Toca para escuchar</p>
+          </div>
+        </div>
+        <!-- Ondas sonoras animadas -->
+        <div id="voiceWave" class="flex items-center gap-1 pr-1">
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección "Tu ramo" -->
+    <div class="rounded-xl bg-gradient-to-b from-[#3b2131] to-[#1e141c] p-4 mb-3 border border-white/5 text-center relative overflow-hidden">
+      <p class="font-serif-display text-sm text-[#f7e7eb]">Tu ramo</p>
+      <p class="text-[9px] uppercase tracking-[0.2em] text-[#c7a8b3] mb-2">DE QUIEN TE PIENSA</p>
+
+      <!-- Ramo de flores ilustrado en SVG dentro de papel kraft -->
+      <div class="flex justify-center">
+        <svg viewBox="0 0 180 185" class="w-36 h-auto drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tallos/hojas fondo -->
+          <ellipse cx="62" cy="72" rx="18" ry="8" transform="rotate(-48 62 72)" fill="#587556"/>
+          <ellipse cx="118" cy="70" rx="18" ry="8" transform="rotate(42 118 70)" fill="#4e6b4c"/>
+          <ellipse cx="88" cy="52" rx="14" ry="7" transform="rotate(-10 88 52)" fill="#668764"/>
+
+          <!-- Papel kraft envoltorio trasero -->
+          <polygon points="40,86 90,174 140,86 90,62" fill="#c7ab84"/>
+
+          <!-- Flores del ramo -->
+          <!-- Girasol central -->
+          <g transform="translate(88, 68)">
+            <g fill="#efc356">
+              <ellipse cx="0" cy="-14" rx="5" ry="9"/>
+              <ellipse cx="0" cy="14" rx="5" ry="9"/>
+              <ellipse cx="-14" cy="0" rx="9" ry="5"/>
+              <ellipse cx="14" cy="0" rx="9" ry="5"/>
+              <ellipse cx="-10" cy="-10" rx="5" ry="8" transform="rotate(-45 -10 -10)"/>
+              <ellipse cx="10" cy="-10" rx="5" ry="8" transform="rotate(45 10 -10)"/>
+              <ellipse cx="-10" cy="10" rx="5" ry="8" transform="rotate(45 -10 10)"/>
+              <ellipse cx="10" cy="10" rx="5" ry="8" transform="rotate(-45 10 10)"/>
+            </g>
+            <circle cx="0" cy="0" r="8.5" fill="#5e3d28"/>
+            <circle cx="0" cy="0" r="5" fill="#472d1c"/>
+          </g>
+
+          <!-- Rosa pastel izquierda -->
+          <g transform="translate(64, 78)">
+            <circle cx="0" cy="0" r="14" fill="#e89ea8"/>
+            <circle cx="-2" cy="-2" r="9" fill="#f3c1c8"/>
+            <path d="M-4,-2 C-2,-6 4,-5 4,0 C4,4 -2,5 -5,1" stroke="#cf7885" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- Rosa durazno derecha -->
+          <g transform="translate(114, 78)">
+            <circle cx="0" cy="0" r="13.5" fill="#ebb494"/>
+            <circle cx="2" cy="-2" r="8.5" fill="#f5d1bc"/>
+            <path d="M-3,-2 C-1,-5 4,-4 4,0 C4,3 -1,4 -4,1" stroke="#cf8e6b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- Flor crema inferior -->
+          <g transform="translate(92, 92)">
+            <circle cx="0" cy="0" r="11" fill="#f6efe0"/>
+            <circle cx="0" cy="0" r="4" fill="#dfb76c"/>
+          </g>
+
+          <!-- Lavandas -->
+          <circle cx="74" cy="48" r="3" fill="#c7a9d9"/>
+          <circle cx="71" cy="55" r="3" fill="#b796cc"/>
+          <circle cx="108" cy="46" r="3" fill="#d3b9e3"/>
+          <circle cx="111" cy="54" r="3" fill="#c2a3d6"/>
+
+          <!-- Envoltorio frontal kraft -->
+          <polygon points="48,92 90,176 92,102" fill="#dec8a6"/>
+          <polygon points="132,92 90,176 88,102" fill="#d1b892"/>
+          <!-- Moñito del ramo -->
+          <path d="M90,136 C78,128 74,139 84,142 Z" fill="#c77a78"/>
+          <path d="M90,136 C102,128 106,139 96,142 Z" fill="#c77a78"/>
+          <circle cx="90" cy="136" r="3" fill="#a45d5b"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Tarjeta compacta del reproductor actual -->
+    <div id="drawerPlayerCard" class="rounded-xl bg-[#133841] p-3.5 border border-white/10">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="min-w-0">
+          <p id="drawerTrackTitle" class="text-xs font-semibold text-white truncate">Únicos</p>
+          <p id="drawerTrackArtist" class="text-[11px] text-[#9ec4cc] truncate">Siddhartha</p>
+        </div>
+        <button
+          id="drawerPlayBtn"
+          type="button"
+          class="w-8 h-8 rounded-full bg-white text-[#133841] flex items-center justify-center shrink-0 hover:bg-[#f2f2f2] transition-colors cursor-pointer"
+          aria-label="Reproducir o pausar"
+        >
+          <svg id="drawerPlayIcon" class="w-4 h-4 ml-0.5 fill-current" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+      </div>
+      <!-- Reproductor incrustado de YouTube en el panel flotante -->
+      <div class="w-full overflow-hidden rounded-lg border border-white/10 bg-black aspect-video mb-2.5 shadow-inner">
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/wK_USczZeys"
+          title="Únicos - Siddhartha"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <!-- Barra de progreso -->
+      <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden mb-1.5">
+        <div id="drawerProgressBar" class="h-full bg-[#f6cad0] rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+      <div class="flex items-center justify-between text-[10px] text-[#9ec4cc]">
+        <span id="drawerTimeCurrent">0:00</span>
+        <div class="flex items-center gap-2.5">
+          <a id="drawerSpotifyLink" href="https://open.spotify.com/search/%C3%9Anicos%20Siddhartha" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">
+            Spotify ↗
+          </a>
+          <a id="drawerYoutubeLink" href="http://www.youtube.com/watch?v=wK_USczZeys" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">
+            YouTube ↗
+          </a>
+        </div>
+        <span id="drawerTimeTotal">4:20</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PERSONALIZAR ==================== -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#fbf7ef] border border-[#d8cbb5] shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif-display text-2xl text-[#2b2620]">Personalizar mixtape</h2>
+        <button id="closeCustomizeBtn" type="button" class="p-1.5 rounded-full hover:bg-[#ebe1d0] text-[#6d6254] cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium uppercase tracking-wider text-[#7a6f60] mb-1">Para</label>
+          <input id="inputRecipient" type="text" value="TI" class="w-full rounded-lg border border-[#d5c8b3] bg-white px-3 py-2 text-sm text-[#2c2822] focus:outline-none focus:ring-2 focus:ring-[#7f8f72]" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium uppercase tracking-wider text-[#7a6f60] mb-1">De</label>
+          <input id="inputSender" type="text" value="MÍ" class="w-full rounded-lg border border-[#d5c8b3] bg-white px-3 py-2 text-sm text-[#2c2822] focus:outline-none focus:ring-2 focus:ring-[#7f8f72]" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium uppercase tracking-wider text-[#7a6f60] mb-1">Mensaje de la nota</label>
+          <textarea id="inputNote" rows="4" class="w-full rounded-lg border border-[#d5c8b3] bg-white px-3 py-2 text-sm text-[#2c2822] focus:outline-none focus:ring-2 focus:ring-[#7f8f72]">Hola,
+
+Te hice un mixtape — de los de cassette, no de CD. El lado A somos nosotros riendo. El lado B soy yo extrañándote.
+
+Dale play.</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium uppercase tracking-wider text-[#7a6f60] mb-1">Firma</label>
+          <input id="inputSignature" type="text" value="Con cariño." class="w-full rounded-lg border border-[#d5c8b3] bg-white px-3 py-2 text-sm text-[#2c2822] focus:outline-none focus:ring-2 focus:ring-[#7f8f72]" />
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="cancelCustomizeBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-medium text-[#6c6154] hover:bg-[#ece2d1] cursor-pointer">
+          Cancelar
+        </button>
+        <button id="saveCustomizeBtn" type="button" class="px-5 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-[#2f4232] text-[#f8f3e9] hover:bg-[#223125] cursor-pointer">
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FIN DEL MIXTAPE ==================== -->
+  <div id="finishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1e1a16]/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[#fbf7ef] border border-[#d8cbb5] shadow-2xl p-8 text-center">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-[#f6cad0]/60 flex items-center justify-center text-[#c77a78]">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <h2 class="font-serif-display text-2xl text-[#2b2620] mb-2">Gracias por escuchar</h2>
+      <p class="font-serif-body italic text-lg text-[#6a5f52] mb-6">
+        Siempre habrá una canción más cuando quieras volver a escucharme.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2 justify-center">
+        <button id="replayEnvelopeBtn" type="button" class="px-5 py-2.5 rounded-sm bg-[#2f4232] text-[#f8f3e9] text-[11px] font-semibold uppercase tracking-[0.16em] hover:bg-[#223125] cursor-pointer">
+          Volver al sobre
+        </button>
+        <button id="closeFinishBtn" type="button" class="px-5 py-2.5 rounded-sm border border-[#cfc1aa] text-[#5c5246] text-[11px] font-semibold uppercase tracking-[0.16em] hover:bg-[#efe6d6] cursor-pointer">
+          Seguir aquí
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Lista de canciones del mixtape (edición especial: "Únicos" de Siddhartha)
+    const tracks = [
+      {
+        num: '01',
+        title: 'Únicos',
+        artist: 'Siddhartha',
+        duration: 260,
+        durationLabel: '4:20',
+        youtube: 'http://www.youtube.com/watch?v=wK_USczZeys',
+        youtubeEmbed: 'https://www.youtube.com/embed/wK_USczZeys',
+        spotify: 'https://open.spotify.com/search/%C3%9Anicos%20Siddhartha'
+      }
+    ];
+
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let isVoicePlaying = false;
+    let progressSeconds = 0;
+    let progressTimer = null;
+
+    // Referencias DOM
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+    const envelopeFlap = document.getElementById('envelopeFlap');
+    const mainContent = document.getElementById('mainContent');
+    const toggleDrawerBtn = document.getElementById('toggleDrawerBtn');
+    const extraDrawer = document.getElementById('extraDrawer');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const trackListEl = document.getElementById('trackList');
+    const reelLeft = document.getElementById('reelLeft');
+    const reelRight = document.getElementById('reelRight');
+    const statusDot = document.getElementById('statusDot');
+    const nowPlayingLabel = document.getElementById('nowPlayingLabel');
+    const cassetteStatusText = document.getElementById('cassetteStatusText');
+
+    // Drawer referencias
+    const drawerTrackTitle = document.getElementById('drawerTrackTitle');
+    const drawerTrackArtist = document.getElementById('drawerTrackArtist');
+    const drawerPlayBtn = document.getElementById('drawerPlayBtn');
+    const drawerPlayIcon = document.getElementById('drawerPlayIcon');
+    const drawerProgressBar = document.getElementById('drawerProgressBar');
+    const drawerTimeCurrent = document.getElementById('drawerTimeCurrent');
+    const drawerTimeTotal = document.getElementById('drawerTimeTotal');
+    const drawerYoutubeLink = document.getElementById('drawerYoutubeLink');
+    const drawerSpotifyLink = document.getElementById('drawerSpotifyLink');
+
+    // Nota de voz
+    const voiceNoteBtn = document.getElementById('voiceNoteBtn');
+    const voicePlayIcon = document.getElementById('voicePlayIcon');
+    const voiceNoteSub = document.getElementById('voiceNoteSub');
+    const voiceWave = document.getElementById('voiceWave');
+
+    // ==================== ANIMACIÓN DE EXPLOSIÓN DE FLORES (CANVAS) ====================
+    const canvas = document.getElementById('bloomCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const flowerPalette = [
+      ['#f4b5c0', '#e78fa0', '#fce2e6'],
+      ['#f7d1c0', '#eba891', '#fff0e8'],
+      ['#f9f1e1', '#e8d8bd', '#ffffff'],
+      ['#c76b75', '#a94854', '#ecc0c5'],
+      ['#dec2e8', '#b894c9', '#f4eafa']
+    ];
+
+    function drawFlower(ctx, x, y, radius, colors, rotation, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      const petals = 6;
+      for (let i = 0; i < petals; i++) {
+        ctx.save();
+        ctx.rotate((Math.PI * 2 * i) / petals);
+        ctx.beginPath();
+        ctx.ellipse(0, -radius * 0.55, radius * 0.48, radius * 0.62, 0, 0, Math.PI * 2);
+        const grad = ctx.createRadialGradient(0, -radius * 0.4, radius * 0.1, 0, -radius * 0.5, radius * 0.65);
+        grad.addColorStop(0, colors[2]);
+        grad.addColorStop(0.55, colors[0]);
+        grad.addColorStop(1, colors[1]);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.22, 0, Math.PI * 2);
+      ctx.fillStyle = '#e5c176';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function launchBloomTransition(onReveal) {
+      const particles = [];
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const total = 95;
+
+      for (let i = 0; i < total; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 8.5;
+        particles.push({
+          x: cx + (Math.random() - 0.5) * 40,
+          y: cy + (Math.random() - 0.5) * 40,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: 14 + Math.random() * 34,
+          targetScale: 1.5 + Math.random() * 1.4,
+          scale: 0.1,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.03,
+          colors: flowerPalette[Math.floor(Math.random() * flowerPalette.length)],
+          delay: Math.random() * 20
+        });
+      }
+
+      let frame = 0;
+      let revealed = false;
+
+      function animate() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // En el punto máximo de la explosión revelamos la página principal
+        if (frame === 42 && !revealed) {
+          revealed = true;
+          onReveal();
+        }
+
+        const fadeOut = frame > 55 ? Math.max(0, 1 - (frame - 55) / 48) : 1;
+
+        for (const p of particles) {
+          if (frame < p.delay) continue;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.965;
+          p.vy *= 0.965;
+          p.rotation += p.vRot;
+          p.scale += (p.targetScale - p.scale) * 0.06;
+          drawFlower(ctx, p.x, p.y, p.radius * p.scale, p.colors, p.rotation, fadeOut * 0.92);
+        }
+
+        if (frame < 110) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Abrir el sobre
+    openEnvelopeBtn.addEventListener('click', () => {
+      envelopeFlap.style.transform = 'scaleY(-0.92)';
+      openEnvelopeBtn.style.pointerEvents = 'none';
+      setTimeout(() => {
+        launchBloomTransition(() => {
+          envelopeScreen.style.opacity = '0';
+          envelopeScreen.style.pointerEvents = 'none';
+          mainContent.classList.remove('hidden');
+          mainContent.classList.add('flex', 'reveal-main');
+          toggleDrawerBtn.classList.remove('hidden');
+          toggleDrawerBtn.classList.add('flex');
+          setTimeout(() => {
+            envelopeScreen.classList.add('hidden');
+          }, 800);
+        });
+      }, 260);
+    });
+
+    // ==================== REPRODUCTOR VISUAL Y YOUTUBE ====================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function stopAudioTimers() {
+      clearInterval(progressTimer);
+      progressTimer = null;
+    }
+
+    function updateProgressUI() {
+      const track = tracks[currentTrackIndex];
+      const pct = track.duration > 0 ? Math.min(100, (progressSeconds / track.duration) * 100) : 0;
+      drawerProgressBar.style.width = `${pct}%`;
+      drawerTimeCurrent.textContent = formatTime(progressSeconds);
+      drawerTimeTotal.textContent = track.durationLabel;
+    }
+
+    function updateUI() {
+      const track = tracks[currentTrackIndex];
+
+      // Carretes del cassette
+      if (isPlaying) {
+        reelLeft.classList.remove('reel-paused');
+        reelRight.classList.remove('reel-paused');
+        statusDot.classList.remove('bg-[#b7ae9c]');
+        statusDot.classList.add('bg-[#2f4232]');
+        nowPlayingLabel.textContent = `Reproduciendo · ${track.title} — ${track.artist}`;
+        cassetteStatusText.textContent = `♪ ${track.title} — ${track.artist}`;
+      } else {
+        reelLeft.classList.add('reel-paused');
+        reelRight.classList.add('reel-paused');
+        statusDot.classList.remove('bg-[#2f4232]');
+        statusDot.classList.add('bg-[#b7ae9c]');
+        nowPlayingLabel.textContent = `En pausa · ${track.title} — ${track.artist}`;
+        cassetteStatusText.textContent = `${track.title} — ${track.artist}`;
+      }
+
+      // Renderizar lista de canciones (tarjeta principal)
+      trackListEl.innerHTML = tracks.map((t, idx) => {
+        const active = idx === currentTrackIndex && isPlaying;
+        return `
+          <div class="py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <span class="font-serif-display text-sm text-[#9c9180] w-6">${t.num}</span>
+              <div class="min-w-0">
+                <p class="font-serif-display text-lg text-[#2c2822] leading-tight truncate">${t.title}</p>
+                <p class="text-xs text-[#7f7566] truncate">${t.artist} · ${t.durationLabel}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="toggleTrack(${idx})"
+                class="w-10 h-10 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#2f4232] text-[#f8f3e9] shadow-sm'
+                    : 'bg-[#e7dfd0] text-[#2f4232] hover:bg-[#d8cebb]'
+                }"
+                aria-label="${active ? 'Pausar' : 'Reproducir'} ${t.title}"
+              >
+                ${
+                  active
+                    ? '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'
+                    : '<svg class="w-4 h-4 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+                }
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Actualizar panel flotante (drawer)
+      drawerTrackTitle.textContent = track.title;
+      drawerTrackArtist.textContent = track.artist;
+      drawerYoutubeLink.href = track.youtube;
+      drawerSpotifyLink.href = track.spotify;
+      drawerPlayIcon.innerHTML = isPlaying
+        ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+      if (isPlaying) {
+        drawerPlayIcon.classList.remove('ml-0.5');
+      } else {
+        drawerPlayIcon.classList.add('ml-0.5');
+      }
+
+      updateProgressUI();
+    }
+
+    function toggleTrack(index) {
+      if (currentTrackIndex === index && isPlaying) {
+        pausePlayback();
+        return;
+      }
+      if (currentTrackIndex !== index) {
+        currentTrackIndex = index;
+        progressSeconds = 0;
+      }
+      startPlayback();
+    }
+
+    function startPlayback() {
+      isPlaying = true;
+      updateUI();
+      stopAudioTimers();
+
+      const track = tracks[currentTrackIndex];
+      progressTimer = setInterval(() => {
+        if (!isPlaying) return;
+        progressSeconds++;
+        if (progressSeconds >= track.duration) {
+          progressSeconds = 0;
+        }
+        updateProgressUI();
+      }, 1000);
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      stopAudioTimers();
+      updateUI();
+    }
+
+    // Controles del panel flotante "Hay más aquí"
+    toggleDrawerBtn.addEventListener('click', () => {
+      extraDrawer.classList.toggle('hidden');
+    });
+    closeDrawerBtn.addEventListener('click', () => {
+      extraDrawer.classList.add('hidden');
+    });
+    drawerPlayBtn.addEventListener('click', () => {
+      toggleTrack(currentTrackIndex);
+    });
+
+    // Animación de la nota de voz
+    voiceNoteBtn.addEventListener('click', () => {
+      isVoicePlaying = !isVoicePlaying;
+      if (isVoicePlaying) {
+        voiceWave.classList.add('voice-playing');
+        voiceNoteSub.textContent = 'Escuchando...';
+        voicePlayIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        voicePlayIcon.classList.remove('ml-0.5');
+      } else {
+        voiceWave.classList.remove('voice-playing');
+        voiceNoteSub.textContent = 'Toca para escuchar';
+        voicePlayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        voicePlayIcon.classList.add('ml-0.5');
+      }
+    });
+
+    // ==================== PERSONALIZAR ====================
+    const customizeModal = document.getElementById('customizeModal');
+    const openCustomizeBtn = document.getElementById('openCustomizeBtn');
+    const closeCustomizeBtn = document.getElementById('closeCustomizeBtn');
+    const cancelCustomizeBtn = document.getElementById('cancelCustomizeBtn');
+    const saveCustomizeBtn = document.getElementById('saveCustomizeBtn');
+
+    openCustomizeBtn.addEventListener('click', () => {
+      customizeModal.classList.remove('hidden');
+      customizeModal.classList.add('flex');
+    });
+    [closeCustomizeBtn, cancelCustomizeBtn].forEach(btn => {
+      btn.addEventListener('click', () => {
+        customizeModal.classList.add('hidden');
+        customizeModal.classList.remove('flex');
+      });
+    });
+    saveCustomizeBtn.addEventListener('click', () => {
+      document.getElementById('recipientDisplay').textContent = (document.getElementById('inputRecipient').value || 'TI').toUpperCase();
+      document.getElementById('senderDisplay').textContent = (document.getElementById('inputSender').value || 'MÍ').toUpperCase();
+      document.getElementById('noteBodyDisplay').textContent = document.getElementById('inputNote').value;
+      document.getElementById('noteSignatureDisplay').textContent = document.getElementById('inputSignature').value;
+      customizeModal.classList.add('hidden');
+      customizeModal.classList.remove('flex');
+    });
+
+    // ==================== TERMINAR MIXTAPE ====================
+    const finishModal = document.getElementById('finishModal');
+    document.getElementById('finishMixtapeBtn').addEventListener('click', () => {
+      pausePlayback();
+      finishModal.classList.remove('hidden');
+      finishModal.classList.add('flex');
+    });
+    document.getElementById('closeFinishBtn').addEventListener('click', () => {
+      finishModal.classList.add('hidden');
+      finishModal.classList.remove('flex');
+    });
+    document.getElementById('replayEnvelopeBtn').addEventListener('click', () => {
+      finishModal.classList.add('hidden');
+      finishModal.classList.remove('flex');
+      extraDrawer.classList.add('hidden');
+      toggleDrawerBtn.classList.add('hidden');
+      toggleDrawerBtn.classList.remove('flex');
+      mainContent.classList.add('hidden');
+      mainContent.classList.remove('flex', 'reveal-main');
+      envelopeFlap.style.transform = 'scaleY(1)';
+      envelopeScreen.classList.remove('hidden');
+      envelopeScreen.style.opacity = '1';
+      envelopeScreen.style.pointerEvents = 'auto';
+      openEnvelopeBtn.style.pointerEvents = 'auto';
+    });
+
+    // Inicializar lista
+    updateUI();
+  </script>
+</body>
+</html>
